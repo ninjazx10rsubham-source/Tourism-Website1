@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Travel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-globe-americas"></i> Wander<span>lust</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" class="container">
+            <h1 class="hero-title">Discover The World<br> With Us</h1>
+            <p class="hero-subtitle">Explore breathtaking destinations, embrace new cultures, and create unforgettable
+                memories.</p>
+            <a href="destinations.html" class="btn btn-primary">Explore Now</a>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <form class="search-form">
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input type="text" placeholder="Where do you want to go?">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>Travelers</label>
+                    <select>
+                        <option>1 Person</option>
+                        <option>2 People</option>
+                        <option>3+ People</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-secondary"><i class="fas fa-search"></i> Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Highlights / Features -->
+    <section class="features section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Us</h2>
+                <p>We provide the best travel experiences in the world</p>
+                <div class="underline"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3>Handpicked Hotels</h3>
+                    <p>Stay in our carefully selected top-rated hotels and resorts worldwide.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-plane-departure"></i></div>
+                    <h3>Fast Booking</h3>
+                    <p>Our booking process is simple, fast, and completely secure.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                    <h3>Best Deals</h3>
+                    <p>We offer the most competitive prices and exclusive travel packages.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Support 24/7</h3>
+                    <p>Our travel experts are ready to assist you anytime, anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Destinations Preview -->
+    <section class="featured-destinations section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Destinations</h2>
+                <p>Explore our most highly rated travel spots</p>
+                <div class="underline"></div>
+            </div>
+
+            <div class="destinations-grid">
+                <!-- Card 1 -->
+                <div class="destination-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="India">
+                        <div class="badge">Featured</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Taj Mahal, India</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 4.9</div>
+                        </div>
+                        <p>Experience the majestic beauty of the iconic monument of love.</p>
+                        <div class="card-footer">
+                            <span class="price">From $899</span>
+                            <a href="destinations.html" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="destination-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Dubai">
+                        <div class="badge">Trending</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Dubai, UAE</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                        </div>
+                        <p>Discover luxury shopping, ultramodern architecture, and nightlife.</p>
+                        <div class="card-footer">
+                            <span class="price">From $1200</span>
+                            <a href="destinations.html" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="destination-card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Paris">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Paris, France</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 4.9</div>
+                        </div>
+                        <p>The city of lights, love, art, and the iconic Eiffel Tower.</p>
+                        <div class="card-footer">
+                            <span class="price">From $1500</span>
+                            <a href="destinations.html" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="destinations.html" class="btn btn-primary">See All Destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo footer-logo">
+                    <i class="fas fa-globe-americas"></i> Wander<span>lust</span>
+                </a>
+                <p>Your trusted partner in exploring the beauty of the world. We make travel easy, exciting, and
+                    unforgettable.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to our newsletter for the latest travel updates and offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Wanderlust Travel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" id="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

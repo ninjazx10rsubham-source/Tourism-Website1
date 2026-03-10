@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages - Wanderlust Travel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1544644181-1484b3fdfc62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* A plane or passport image */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 70px;
+        }
+        
+        .page-header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .page-header h1 {
+            position: relative;
+            z-index: 10;
+            font-size: 3.5rem;
+            color: var(--white);
+            animation: fadeInUp 1s ease;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .package-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+
+        .package-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary-color);
+        }
+
+        .pkg-img {
+            height: 220px;
+            position: relative;
+        }
+
+        .pkg-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pkg-price {
+            position: absolute;
+            bottom: -20px;
+            right: 20px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 3px solid var(--white);
+        }
+        
+        [data-theme="dark"] .pkg-price {
+            border-color: var(--bg-card);
+        }
+
+        .pkg-content {
+            padding: 35px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pkg-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .pkg-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary-color);
+        }
+
+        .pkg-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .pkg-features {
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .pkg-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+        }
+
+        .pkg-features li i {
+            color: var(--accent-color);
+        }
+
+        .package-card .btn {
+            width: 100%;
+        }
+
+        /* Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 15px;
+            padding: 40px;
+            color: var(--white);
+            text-align: center;
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .promo-banner h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-globe-americas"></i> Wander<span>lust</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html" class="active">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1>Travel Packages</h1>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Choose Your Plan</h2>
+                <p>We offer the best travel packages globally</p>
+                <div class="underline"></div>
+            </div>
+
+            <div class="packages-grid">
+                <!-- Package 1 -->
+                <div class="package-card">
+                    <div class="pkg-img">
+                        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="India Tour">
+                        <div class="pkg-price">$899</div>
+                    </div>
+                    <div class="pkg-content">
+                        <div class="pkg-info">
+                            <span><i class="far fa-clock"></i> 5 Days / 4 Nights</span>
+                            <span><i class="fas fa-user"></i> Max Pax: 10</span>
+                        </div>
+                        <h3>Golden Triangle India</h3>
+                        <p style="margin-bottom: 15px; color: var(--text-light);">Explore the cultural heritage of Delhi, Agra, and Jaipur.</p>
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> 4 Star Hotel Stay</li>
+                            <li><i class="fas fa-check-circle"></i> Breakfast & Dinner</li>
+                            <li><i class="fas fa-check-circle"></i> Guided Tours</li>
+                            <li><i class="fas fa-check-circle"></i> Airport Transfers</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="package-card" style="transform: scale(1.05); z-index: 10; border-color: var(--primary-color);">
+                    <div class="pkg-img">
+                        <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dubai Tour">
+                        <div class="pkg-price" style="background-color: var(--primary-color);">$1200</div>
+                    </div>
+                    <div class="pkg-content">
+                        <div class="pkg-info">
+                            <span><i class="far fa-clock"></i> 7 Days / 6 Nights</span>
+                            <span><i class="fas fa-user"></i> Max Pax: 5</span>
+                        </div>
+                        <h3>Dubai Luxury Trip</h3>
+                        <p style="margin-bottom: 15px; color: var(--text-light);">Enjoy a premium experience with desert safari and modern city tours.</p>
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> 5 Star Hotel Stay</li>
+                            <li><i class="fas fa-check-circle"></i> All Meals Included</li>
+                            <li><i class="fas fa-check-circle"></i> Desert Safari & Burj Khalifa</li>
+                            <li><i class="fas fa-check-circle"></i> Dedicated Guide & Driver</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="package-card">
+                    <div class="pkg-img">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Maldives Tour">
+                        <div class="pkg-price">$2500</div>
+                    </div>
+                    <div class="pkg-content">
+                        <div class="pkg-info">
+                            <span><i class="far fa-clock"></i> 6 Days / 5 Nights</span>
+                            <span><i class="fas fa-user"></i> Max Pax: 2</span>
+                        </div>
+                        <h3>Romantic Maldives</h3>
+                        <p style="margin-bottom: 15px; color: var(--text-light);">The perfect romantic getaway in pristine overwater bungalows.</p>
+                        <ul class="pkg-features">
+                            <li><i class="fas fa-check-circle"></i> Overwater Villa</li>
+                            <li><i class="fas fa-check-circle"></i> Breakfast</li>
+                            <li><i class="fas fa-check-circle"></i> Scuba Diving Session</li>
+                            <li><i class="fas fa-check-circle"></i> Seaplane Transfer</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="promo-banner">
+                <h2>Get 20% Off On Your First Booking!</h2>
+                <p>Sign up now to unlock exclusive member-only deals and promotions.</p>
+                <a href="contact.html" class="btn btn-secondary" style="background-color: var(--white); color: var(--primary-color);">Contact Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo footer-logo">
+                    <i class="fas fa-globe-americas"></i> Wander<span>lust</span>
+                </a>
+                <p>Your trusted partner in exploring the beauty of the world. We make travel easy, exciting, and unforgettable.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to our newsletter for the latest travel updates and offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Wanderlust Travel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" id="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

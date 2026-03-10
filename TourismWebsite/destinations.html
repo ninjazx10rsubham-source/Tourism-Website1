@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Wanderlust Travel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 70px;
+            /* Offset for navbar */
+        }
+
+        .page-header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .page-header h1 {
+            position: relative;
+            z-index: 10;
+            font-size: 3.5rem;
+            color: var(--white);
+            animation: fadeInUp 1s ease;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-globe-americas"></i> Wander<span>lust</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html" class="active">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1>Our Destinations</h1>
+        </div>
+    </section>
+
+    <!-- Destinations Grid -->
+    <section class="destinations-page section-padding bg-light">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="asia">Asia</button>
+                <button class="filter-btn" data-filter="europe">Europe</button>
+                <button class="filter-btn" data-filter="americas">Americas</button>
+            </div>
+
+            <div class="destinations-grid" id="destinations-grid">
+                <!-- Europe: Paris -->
+                <div class="destination-card" data-category="europe">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Paris">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Paris, France</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 4.9</div>
+                        </div>
+                        <p>The city of lights, love, art, and the iconic Eiffel Tower.</p>
+                        <div class="card-footer">
+                            <span class="price">From $1500</span>
+                            <a href="#" class="btn btn-outline">View Info</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Europe: Rome -->
+                <div class="destination-card" data-category="europe">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Rome">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Rome, Italy</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                        </div>
+                        <p>Explore ancient ruins, beautiful art, and delicious Italian cuisine.</p>
+                        <div class="card-footer">
+                            <span class="price">From $1300</span>
+                            <a href="#" class="btn btn-outline">View Info</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asia: Maldives -->
+                <div class="destination-card" data-category="asia">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Maldives">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Maldives</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 5.0</div>
+                        </div>
+                        <p>Crystal clear waters, white sandy beaches, and overwater bungalows.</p>
+                        <div class="card-footer">
+                            <span class="price">From $2500</span>
+                            <a href="#" class="btn btn-outline">View Info</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asia: Kyoto -->
+                <div class="destination-card" data-category="asia">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Kyoto">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Kyoto, Japan</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 4.9</div>
+                        </div>
+                        <p>Discover historic temples, beautiful gardens, and traditional geisha culture.</p>
+                        <div class="card-footer">
+                            <span class="price">From $1800</span>
+                            <a href="#" class="btn btn-outline">View Info</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Americas: New York -->
+                <div class="destination-card" data-category="americas">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="New York">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>New York, USA</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 4.7</div>
+                        </div>
+                        <p>The city that never sleeps, known for Times Square and Central Park.</p>
+                        <div class="card-footer">
+                            <span class="price">From $1200</span>
+                            <a href="#" class="btn btn-outline">View Info</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Americas: Machu Picchu -->
+                <div class="destination-card" data-category="americas">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1526392060635-9d60198d10f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Machu Picchu">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Machu Picchu, Peru</h3>
+                            <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                        </div>
+                        <p>An ancient Incan citadel set high in the Andes Mountains.</p>
+                        <div class="card-footer">
+                            <span class="price">From $1600</span>
+                            <a href="#" class="btn btn-outline">View Info</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo footer-logo">
+                    <i class="fas fa-globe-americas"></i> Wander<span>lust</span>
+                </a>
+                <p>Your trusted partner in exploring the beauty of the world. We make travel easy, exciting, and
+                    unforgettable.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to our newsletter for the latest travel updates and offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Wanderlust Travel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" id="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    <script>
+        // Simple filter script just for destinations page
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.destination-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class
+                    btn.classList.add('active');
+
+                    const filter = btn.getAttribute('data-filter');
+
+                    items.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                            // Slight delay for animation re-triggering could be added
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
